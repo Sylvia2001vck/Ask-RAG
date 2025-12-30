@@ -1,0 +1,275 @@
+[
+  {
+    "title": "香港电压标准",
+    "content": "香港的标准家庭电压为220伏交流（AC），频率为50赫兹（Hz）。",
+    "category": "gov",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "2025年公众假期（1月-2月）",
+    "content": "1月1日元旦，2月19日至21日农历新年假期。",
+    "category": "gov",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "2025年公众假期（4月）",
+    "content": "4月4日清明节，4月18日耶稣受难节，4月21日复活节星期一。",
+    "category": "gov",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "八号风球指引",
+    "content": "当香港天文台发出八号风球信号时，所有学校停课，渡轮暂停，大部分企业暂停营业。",
+    "category": "weather",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "三号风球指引",
+    "content": "三号强风信号提示公众保持警惕，但一般公共交通照常运行。",
+    "category": "weather",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "港铁早班车时间",
+    "content": "港铁早班车一般在05:30至06:00之间开出，视车站而定。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "港铁末班车时间",
+    "content": "港铁末班车一般在午夜12点或稍晚开出，视车站而定。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港最低工资",
+    "content": "法定最低工资为每小时40港元（2025年标准）。",
+    "category": "finance",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港机场快线票价",
+    "content": "机场快线单程票价为成人115港元，儿童57.5港元。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港的总人口",
+    "content": "截至2025年，香港总人口约为750万。",
+    "category": "gov",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "公共巴士起步价",
+    "content": "香港巴士起步价约为3.9至4.8港元，视路线及运营公司而定。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "天文台天气预报时间",
+    "content": "香港天文台每日早上及下午会发布天气预报，并在恶劣天气时实时更新。",
+    "category": "weather",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "空气质素健康指数范围",
+    "content": "AQHI分为1至10+等级，等级越高表示污染程度越严重。",
+    "category": "weather",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港公共医院急症室收费",
+    "content": "香港公立医院急症室收费为180港元（成人）。",
+    "category": "health",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港公共医院普通门诊收费",
+    "content": "普通科门诊收费为每次50港元。",
+    "category": "health",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港公立学校学制",
+    "content": "香港实行6年小学+6年中学的学制，之后可升读大学或其他专上教育。",
+    "category": "education",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港大学学年安排",
+    "content": "香港大学一般在9月开学，12月及5月分别进行学期考试。",
+    "category": "education",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港公共泳池开放时间",
+    "content": "公共泳池一般在每日上午6:30至晚上10:00开放。",
+    "category": "health",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "港铁月票优惠",
+    "content": "港铁为跨区乘客提供月票优惠，价格根据乘车区间而定。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港渡轮票价",
+    "content": "中环至尖沙咀渡轮成人票价为3.4港元。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港巴士运营时间",
+    "content": "大部分城巴及九巴服务时间为05:00至00:00，部分夜班巴士通宵运行。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港的官方语言",
+    "content": "香港的官方语言为中文和英文。",
+    "category": "gov",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港驾驶方向",
+    "content": "香港实行左侧驾驶，方向盘在右边。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "八号西北风球影响",
+    "content": "八号西北风球期间，建议远离海岸及高地地区。",
+    "category": "weather",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "港铁东铁线总站",
+    "content": "东铁线总站位于罗湖及落马洲，连接中国内地。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "港铁机场快线终点",
+    "content": "机场快线终点为香港站，中途停九龙站及青衣站。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港中学文凭考试",
+    "content": "香港中学文凭考试（HKDSE）是香港的大学入学主要考试。",
+    "category": "education",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港长者八达通优惠",
+    "content": "长者使用八达通乘坐公共交通可享受2港元票价优惠。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港自来水水质检测",
+    "content": "水务署定期检测供水质量以确保安全饮用。",
+    "category": "health",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港垃圾分类指引",
+    "content": "建议将可回收和厨余垃圾分开投放，以减少环境污染。",
+    "category": "gov",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港绿化面积比例",
+    "content": "香港约有40%面积属于郊野公园和自然保护区。",
+    "category": "gov",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港巴士接受支付方式",
+    "content": "巴士可通过八达通卡、信用卡及现金支付。",
+    "category": "transport",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港的平均气温",
+    "content": "香港年平均气温约为23°C，夏季最高可达33°C。",
+    "category": "weather",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港夏季湿度",
+    "content": "夏季湿度常高于80%，体感闷热潮湿。",
+    "category": "weather",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港秋季气候",
+    "content": "秋季干爽凉快，被认为是一年中最舒适的季节。",
+    "category": "weather",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港主要银行",
+    "content": "包括汇丰银行、渣打银行、中国银行（香港）等。",
+    "category": "finance",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港股票交易时间",
+    "content": "港股交易时间为上午9:30至中午12:00，以及下午13:00至16:00。",
+    "category": "finance",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港公共图书馆开放时间",
+    "content": "多数公共图书馆每日开放时间为上午10:00至晚上8:00。",
+    "category": "education",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  },
+  {
+    "title": "香港的紧急电话号码",
+    "content": "香港的紧急求助电话为999。",
+    "category": "gov",
+    "validity": "2025-12-31",
+    "confidence": 0.9
+  }
+]

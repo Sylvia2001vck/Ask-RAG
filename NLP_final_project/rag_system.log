@@ -1,0 +1,743 @@
+2025-11-14 07:01:55 - RAGSystem - ERROR - _init_chromadb:37 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+Traceback (most recent call last):
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 174, in _new_conn
+    conn = connection.create_connection(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\connection.py", line 95, in create_connection
+    raise err
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    sock.connect(sa)
+socket.timeout: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 703, in urlopen
+    httplib_response = self._make_request(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 386, in _make_request
+    self._validate_conn(conn)
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 1042, in _validate_conn
+    conn.connect()
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 358, in connect
+    self.sock = conn = self._new_conn()
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 179, in _new_conn
+    raise ConnectTimeoutError(
+urllib3.exceptions.ConnectTimeoutError: (<urllib3.connection.HTTPSConnection object at 0x0000016C77AF08E0>, 'Connection to huggingface.co timed out. (connect timeout=10)')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    retries = retries.increment(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\retry.py", line 592, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-large-zh/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000016C77AF08E0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1543, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 325, in http_backoff
+    raise err
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\adapters.py", line 665, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-large-zh/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000016C77AF08E0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: f68c74a6-f5dc-498b-b2b2-b26b78a113f2)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\utils\hub.py", line 398, in cached_file
+    resolved_file = hf_hub_download(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1007, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1114, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1658, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\retrieval.py", line 31, in _init_chromadb
+    _embedding_func = SentenceTransformerEmbeddingFunction(model_name=config.embedding_model)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\chromadb\utils\embedding_functions\sentence_transformer_embedding_function.py", line 44, in __init__
+    self.models[model_name] = SentenceTransformer(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\SentenceTransformer.py", line 205, in __init__
+    modules = self._load_auto_model(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\SentenceTransformer.py", line 1197, in _load_auto_model
+    transformer_model = Transformer(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\models\Transformer.py", line 35, in __init__
+    config = AutoConfig.from_pretrained(model_name_or_path, **model_args, cache_dir=cache_dir)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\models\auto\configuration_auto.py", line 1138, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\configuration_utils.py", line 631, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\configuration_utils.py", line 686, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\utils\hub.py", line 441, in cached_file
+    raise EnvironmentError(
+OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 07:02:47 - RAGSystem - INFO - <module>:296 - RAG system started
+2025-11-14 07:03:05 - RAGSystem - INFO - rag_answer:31 - Processing question: 香港12月天气怎么样...
+2025-11-14 07:03:05 - RAGSystem - ERROR - rag_answer:278 - Error in rag_answer: HKGAI_API_KEY is required. Please set it as an environment variable.
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\rag_main.py", line 38, in rag_answer
+    llm_client = HKGAIClient()
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\clients.py", line 24, in __init__
+    config.validate()  # 验证配置
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\config.py", line 73, in validate
+    raise ValueError("HKGAI_API_KEY is required. Please set it as an environment variable.")
+ValueError: HKGAI_API_KEY is required. Please set it as an environment variable.
+2025-11-14 07:04:03 - RAGSystem - INFO - rag_answer:31 - Processing question: 香港的历史...
+2025-11-14 07:04:03 - RAGSystem - ERROR - rag_answer:278 - Error in rag_answer: HKGAI_API_KEY is required. Please set it as an environment variable.
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\rag_main.py", line 38, in rag_answer
+    llm_client = HKGAIClient()
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\clients.py", line 24, in __init__
+    config.validate()  # 验证配置
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\config.py", line 73, in validate
+    raise ValueError("HKGAI_API_KEY is required. Please set it as an environment variable.")
+ValueError: HKGAI_API_KEY is required. Please set it as an environment variable.
+2025-11-14 07:04:20 - RAGSystem - INFO - rag_answer:31 - Processing question: 你好...
+2025-11-14 07:04:20 - RAGSystem - ERROR - rag_answer:278 - Error in rag_answer: HKGAI_API_KEY is required. Please set it as an environment variable.
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\rag_main.py", line 38, in rag_answer
+    llm_client = HKGAIClient()
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\clients.py", line 24, in __init__
+    config.validate()  # 验证配置
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\config.py", line 73, in validate
+    raise ValueError("HKGAI_API_KEY is required. Please set it as an environment variable.")
+ValueError: HKGAI_API_KEY is required. Please set it as an environment variable.
+2025-11-14 07:08:35 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 07:08:35 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 07:09:32 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 07:09:32 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 07:10:09 - RAGSystem - INFO - rag_answer:31 - Processing question: 你好...
+2025-11-14 07:10:09 - RAGSystem - ERROR - rag_answer:278 - Error in rag_answer: HKGAI_API_KEY is required. Please set it as an environment variable.
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\rag_main.py", line 38, in rag_answer
+    llm_client = HKGAIClient()
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\clients.py", line 24, in __init__
+    config.validate()  # 验证配置
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\config.py", line 73, in validate
+    hkgai_temperature=float(os.getenv("HKGAI_TEMPERATURE", "0.7")),
+ValueError: HKGAI_API_KEY is required. Please set it as an environment variable.
+2025-11-14 07:11:38 - RAGSystem - INFO - rag_answer:31 - Processing question: 你好...
+2025-11-14 07:11:39 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 07:11:40 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 07:11:40 - RAGSystem - INFO - classify_intent:66 - Intent classified as: general_chat
+2025-11-14 07:11:40 - RAGSystem - INFO - rag_answer:41 - Intent classified as: general_chat
+2025-11-14 07:13:42 - RAGSystem - INFO - rag_answer:31 - Processing question: hello...
+2025-11-14 07:13:42 - RAGSystem - ERROR - rag_answer:278 - Error in rag_answer: HKGAI_API_KEY is required. Please set it as an environment variable.
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\rag_main.py", line 38, in rag_answer
+    llm_client = HKGAIClient()
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\clients.py", line 24, in __init__
+    config.validate()  # 验证配置
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\config.py", line 73, in validate
+    hkgai_temperature=float(os.getenv("HKGAI_TEMPERATURE", "0.7")),
+ValueError: HKGAI_API_KEY is required. Please set it as an environment variable.
+2025-11-14 07:14:34 - RAGSystem - ERROR - _init_chromadb:37 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+Traceback (most recent call last):
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 174, in _new_conn
+    conn = connection.create_connection(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\connection.py", line 95, in create_connection
+    raise err
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    sock.connect(sa)
+socket.timeout: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 703, in urlopen
+    httplib_response = self._make_request(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 386, in _make_request
+    self._validate_conn(conn)
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 1042, in _validate_conn
+    conn.connect()
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 358, in connect
+    self.sock = conn = self._new_conn()
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 179, in _new_conn
+    raise ConnectTimeoutError(
+urllib3.exceptions.ConnectTimeoutError: (<urllib3.connection.HTTPSConnection object at 0x0000019FEB31E5E0>, 'Connection to huggingface.co timed out. (connect timeout=10)')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    retries = retries.increment(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\retry.py", line 592, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-large-zh/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000019FEB31E5E0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1543, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 325, in http_backoff
+    raise err
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\adapters.py", line 665, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-large-zh/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000019FEB31E5E0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 0ea523a0-47cd-4a5c-b85e-61a53c1c7aa7)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\utils\hub.py", line 398, in cached_file
+    resolved_file = hf_hub_download(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1007, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1114, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1658, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\retrieval.py", line 31, in _init_chromadb
+    _embedding_func = SentenceTransformerEmbeddingFunction(model_name=config.embedding_model)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\chromadb\utils\embedding_functions\sentence_transformer_embedding_function.py", line 44, in __init__
+    self.models[model_name] = SentenceTransformer(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\SentenceTransformer.py", line 205, in __init__
+    modules = self._load_auto_model(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\SentenceTransformer.py", line 1197, in _load_auto_model
+    transformer_model = Transformer(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\models\Transformer.py", line 35, in __init__
+    config = AutoConfig.from_pretrained(model_name_or_path, **model_args, cache_dir=cache_dir)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\models\auto\configuration_auto.py", line 1138, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\configuration_utils.py", line 631, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\configuration_utils.py", line 686, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\utils\hub.py", line 441, in cached_file
+    raise EnvironmentError(
+OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 07:14:34 - RAGSystem - ERROR - rag_answer:278 - Error in rag_answer: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+Traceback (most recent call last):
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 174, in _new_conn
+    conn = connection.create_connection(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\connection.py", line 95, in create_connection
+    raise err
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    sock.connect(sa)
+socket.timeout: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 703, in urlopen
+    httplib_response = self._make_request(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 386, in _make_request
+    self._validate_conn(conn)
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 1042, in _validate_conn
+    conn.connect()
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 358, in connect
+    self.sock = conn = self._new_conn()
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connection.py", line 179, in _new_conn
+    raise ConnectTimeoutError(
+urllib3.exceptions.ConnectTimeoutError: (<urllib3.connection.HTTPSConnection object at 0x0000019FEB31E5E0>, 'Connection to huggingface.co timed out. (connect timeout=10)')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\adapters.py", line 644, in send
+    resp = conn.urlopen(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    retries = retries.increment(
+  File "D:\py\Anaconda3\lib\site-packages\urllib3\util\retry.py", line 592, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-large-zh/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000019FEB31E5E0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1543, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 325, in http_backoff
+    raise err
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\requests\adapters.py", line 665, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-large-zh/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000019FEB31E5E0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 0ea523a0-47cd-4a5c-b85e-61a53c1c7aa7)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\utils\hub.py", line 398, in cached_file
+    resolved_file = hf_hub_download(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1007, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1114, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\huggingface_hub\file_download.py", line 1658, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\rag_main.py", line 47, in rag_answer
+    local_docs = search_top_matches_parallel(
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\cache.py", line 137, in wrapper
+    result = func(*args, **kwargs)
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\retrieval.py", line 109, in search_top_matches_parallel
+    hk_col, fictional_col = _get_collections()
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\retrieval.py", line 66, in _get_collections
+    _, _, hk, fictional = _init_chromadb()
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\retrieval.py", line 31, in _init_chromadb
+    _embedding_func = SentenceTransformerEmbeddingFunction(model_name=config.embedding_model)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\chromadb\utils\embedding_functions\sentence_transformer_embedding_function.py", line 44, in __init__
+    self.models[model_name] = SentenceTransformer(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\SentenceTransformer.py", line 205, in __init__
+    modules = self._load_auto_model(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\SentenceTransformer.py", line 1197, in _load_auto_model
+    transformer_model = Transformer(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\sentence_transformers\models\Transformer.py", line 35, in __init__
+    config = AutoConfig.from_pretrained(model_name_or_path, **model_args, cache_dir=cache_dir)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\models\auto\configuration_auto.py", line 1138, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\configuration_utils.py", line 631, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\configuration_utils.py", line 686, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "C:\Users\30362\AppData\Roaming\Python\Python39\site-packages\transformers\utils\hub.py", line 441, in cached_file
+    raise EnvironmentError(
+OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 07:17:39 - RAGSystem - INFO - rag_answer:31 - Processing question: 今天香港的天气怎么样？...
+2025-11-14 07:17:39 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 07:17:40 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 07:17:40 - RAGSystem - INFO - classify_intent:66 - Intent classified as: realtime_info
+2025-11-14 07:17:40 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 07:17:40 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 07:20:34 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 07:20:34 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 07:20:34 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 07:20:34 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 07:20:37 - RAGSystem - INFO - search:200 - Google search returned 5 results
+2025-11-14 07:20:37 - RAGSystem - INFO - rag_answer:100 - Web search returned 5 results
+2025-11-14 07:20:41 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 07:20:41 - RAGSystem - INFO - rag_answer:212 - Answer generated successfully
+2025-11-14 11:53:07 - RAGSystem - INFO - rag_answer:31 - Processing question: ...
+2025-11-14 11:53:07 - RAGSystem - WARNING - detect_language:97 - Empty text provided for language detection
+2025-11-14 11:53:07 - RAGSystem - ERROR - rag_answer:278 - Error in rag_answer: HKGAI_API_KEY is required. Please set it as an environment variable.
+Traceback (most recent call last):
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\rag_main.py", line 38, in rag_answer
+    llm_client = HKGAIClient()
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\clients.py", line 24, in __init__
+    config.validate()  # 验证配置
+  File "D:\HKUST学习资料\NLP\NLP_final_project(1)\NLP_final_project\config.py", line 73, in validate
+    hkgai_temperature=float(os.getenv("HKGAI_TEMPERATURE", "0.7")),
+ValueError: HKGAI_API_KEY is required. Please set it as an environment variable.
+2025-11-14 11:53:07 - RAGSystem - WARNING - detect_language:97 - Empty text provided for language detection
+2025-11-14 11:55:05 - RAGSystem - INFO - <module>:306 - RAG system started
+2025-11-14 11:55:12 - RAGSystem - INFO - rag_answer:31 - Processing question: 你好...
+2025-11-14 11:55:12 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 11:55:13 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 11:55:13 - RAGSystem - INFO - classify_intent:66 - Intent classified as: general_chat
+2025-11-14 11:55:13 - RAGSystem - INFO - rag_answer:41 - Intent classified as: general_chat
+2025-11-14 11:55:13 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 11:56:27 - RAGSystem - INFO - rag_answer:31 - Processing question: 你好...
+2025-11-14 11:56:28 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 11:56:29 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 11:56:29 - RAGSystem - INFO - classify_intent:66 - Intent classified as: general_chat
+2025-11-14 11:56:29 - RAGSystem - INFO - rag_answer:41 - Intent classified as: general_chat
+2025-11-14 11:56:29 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 11:58:12 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 11:58:12 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 11:58:12 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 11:58:12 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 11:58:16 - RAGSystem - INFO - search:200 - Google search returned 3 results
+2025-11-14 11:58:16 - RAGSystem - INFO - rag_answer:100 - Web search returned 3 results
+2025-11-14 11:58:17 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 11:58:17 - RAGSystem - INFO - rag_answer:212 - Answer generated successfully
+2025-11-14 11:58:17 - RAGSystem - INFO - rag_answer:31 - Processing question: 今天香港的天气怎么样？...
+2025-11-14 11:58:17 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 11:58:17 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 11:58:17 - RAGSystem - INFO - classify_intent:66 - Intent classified as: realtime_info
+2025-11-14 11:58:17 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 11:58:17 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 11:59:22 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 11:59:22 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 11:59:22 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 11:59:22 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 11:59:23 - RAGSystem - INFO - search:200 - Google search returned 3 results
+2025-11-14 11:59:23 - RAGSystem - INFO - rag_answer:100 - Web search returned 3 results
+2025-11-14 11:59:24 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 11:59:24 - RAGSystem - INFO - rag_answer:212 - Answer generated successfully
+2025-11-14 12:01:04 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 12:01:04 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 12:01:04 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 12:01:04 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 12:01:06 - RAGSystem - INFO - search:200 - Google search returned 5 results
+2025-11-14 12:01:06 - RAGSystem - INFO - rag_answer:100 - Web search returned 5 results
+2025-11-14 12:01:10 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:01:10 - RAGSystem - INFO - rag_answer:212 - Answer generated successfully
+2025-11-14 12:02:10 - RAGSystem - INFO - rag_answer:31 - Processing question: 香港西贡区今天天气怎么样...
+2025-11-14 12:02:10 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 12:02:10 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:02:10 - RAGSystem - INFO - classify_intent:66 - Intent classified as: realtime_info
+2025-11-14 12:02:10 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 12:02:10 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 12:04:56 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 12:04:56 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 12:04:56 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 12:04:56 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 12:04:59 - RAGSystem - INFO - search:200 - Google search returned 5 results
+2025-11-14 12:04:59 - RAGSystem - INFO - rag_answer:100 - Web search returned 5 results
+2025-11-14 12:05:06 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:05:06 - RAGSystem - INFO - rag_answer:212 - Answer generated successfully
+2025-11-14 12:06:56 - RAGSystem - INFO - rag_answer:31 - Processing question: 简单介绍Sereleia...
+2025-11-14 12:06:56 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 12:06:57 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:06:57 - RAGSystem - INFO - classify_intent:66 - Intent classified as: factual_query
+2025-11-14 12:06:57 - RAGSystem - INFO - rag_answer:41 - Intent classified as: factual_query
+2025-11-14 12:06:57 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 12:09:43 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 12:09:43 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 12:09:43 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 12:09:43 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 12:09:47 - RAGSystem - INFO - search:200 - Google search returned 5 results
+2025-11-14 12:09:47 - RAGSystem - INFO - rag_answer:100 - Web search returned 5 results
+2025-11-14 12:09:51 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:09:51 - RAGSystem - INFO - rag_answer:212 - Answer generated successfully
+2025-11-14 12:12:58 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 12:12:59 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:12:59 - RAGSystem - INFO - classify_intent:72 - Intent classified as: fictional_content
+2025-11-14 12:13:36 - RAGSystem - INFO - rag_answer:31 - Processing question: 简单介绍Sereleia...
+2025-11-14 12:13:36 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 12:13:37 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:13:37 - RAGSystem - INFO - classify_intent:72 - Intent classified as: fictional_content
+2025-11-14 12:13:37 - RAGSystem - INFO - rag_answer:41 - Intent classified as: fictional_content
+2025-11-14 12:13:37 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 12:16:30 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 12:16:30 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 12:16:30 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 12:16:31 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:16:31 - RAGSystem - INFO - rag_answer:217 - Answer generated successfully
+2025-11-14 12:18:21 - RAGSystem - INFO - rag_answer:31 - Processing question: 简单介绍Sereleia...
+2025-11-14 12:18:21 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 12:18:22 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:18:22 - RAGSystem - INFO - classify_intent:72 - Intent classified as: fictional_content
+2025-11-14 12:18:22 - RAGSystem - INFO - rag_answer:41 - Intent classified as: fictional_content
+2025-11-14 12:18:22 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 12:21:15 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 12:21:15 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 12:21:15 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 12:21:15 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:21:15 - RAGSystem - INFO - rag_answer:227 - Answer generated successfully
+2025-11-14 12:46:03 - RAGSystem - INFO - rag_answer:31 - Processing question: 帮我讲讲这个新闻的内容
+...
+2025-11-14 12:46:03 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 12:46:04 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:46:04 - RAGSystem - INFO - classify_intent:72 - Intent classified as: realtime_info
+2025-11-14 12:46:04 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 12:46:04 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 12:48:54 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 12:48:54 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 12:48:54 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 12:48:54 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 12:48:58 - RAGSystem - INFO - search:200 - Google search returned 5 results
+2025-11-14 12:48:58 - RAGSystem - INFO - rag_answer:105 - Web search returned 5 results
+2025-11-14 12:49:08 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 12:49:08 - RAGSystem - INFO - rag_answer:227 - Answer generated successfully
+2025-11-14 13:05:02 - RAGSystem - INFO - rag_answer:31 - Processing question: 这里面讲了啥...
+2025-11-14 13:05:03 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 13:05:03 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:05:03 - RAGSystem - INFO - classify_intent:72 - Intent classified as: general_chat
+2025-11-14 13:05:03 - RAGSystem - INFO - rag_answer:41 - Intent classified as: general_chat
+2025-11-14 13:05:03 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 13:07:59 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 13:07:59 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 13:07:59 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 13:08:02 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:08:02 - RAGSystem - INFO - rag_answer:227 - Answer generated successfully
+2025-11-14 13:16:52 - RAGSystem - INFO - rag_answer:31 - Processing question: 今天香港天气怎么样...
+2025-11-14 13:16:52 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 13:16:52 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:16:52 - RAGSystem - INFO - classify_intent:72 - Intent classified as: realtime_info
+2025-11-14 13:16:52 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 13:16:52 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 13:17:42 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 13:17:42 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 13:17:42 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 13:17:42 - RAGSystem - INFO - __init__:167 - Google Search client initialized
+2025-11-14 13:17:46 - RAGSystem - INFO - search:200 - Google search returned 5 results
+2025-11-14 13:17:46 - RAGSystem - INFO - rag_answer:105 - Web search returned 5 results
+2025-11-14 13:17:50 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:17:50 - RAGSystem - INFO - rag_answer:227 - Answer generated successfully
+2025-11-14 13:43:54 - RAGSystem - INFO - rag_answer:31 - Processing question: 回答一下图片里的问题...
+2025-11-14 13:43:54 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 13:43:55 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:43:55 - RAGSystem - INFO - classify_intent:72 - Intent classified as: general_chat
+2025-11-14 13:43:55 - RAGSystem - INFO - rag_answer:41 - Intent classified as: general_chat
+2025-11-14 13:43:55 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 13:46:46 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 13:46:46 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 13:46:46 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 13:46:47 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:46:47 - RAGSystem - INFO - rag_answer:227 - Answer generated successfully
+2025-11-14 13:53:19 - RAGSystem - INFO - rag_answer:31 - Processing question: 回答一下图片里的问题...
+2025-11-14 13:53:19 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 13:53:19 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:53:19 - RAGSystem - INFO - classify_intent:72 - Intent classified as: general_chat
+2025-11-14 13:53:19 - RAGSystem - INFO - rag_answer:41 - Intent classified as: general_chat
+2025-11-14 13:53:19 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 13:56:06 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 13:56:06 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 13:56:06 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 13:56:07 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:56:07 - RAGSystem - INFO - rag_answer:245 - Answer generated successfully
+2025-11-14 13:57:38 - RAGSystem - INFO - rag_answer:31 - Processing question: 5乘以3等于几...
+2025-11-14 13:57:38 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 13:57:39 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 13:57:39 - RAGSystem - INFO - classify_intent:72 - Intent classified as: factual_query
+2025-11-14 13:57:39 - RAGSystem - INFO - rag_answer:41 - Intent classified as: factual_query
+2025-11-14 13:57:39 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 14:00:25 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 14:00:25 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 14:00:25 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 14:00:25 - RAGSystem - INFO - __init__:187 - Google Search client initialized
+2025-11-14 14:00:28 - RAGSystem - INFO - search:220 - Google search returned 5 results
+2025-11-14 14:00:28 - RAGSystem - INFO - rag_answer:116 - Web search returned 5 results
+2025-11-14 14:00:29 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 14:00:29 - RAGSystem - INFO - rag_answer:245 - Answer generated successfully
+2025-11-14 14:01:53 - RAGSystem - INFO - rag_answer:31 - Processing question: 香港绿化怎么样？...
+2025-11-14 14:01:53 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 14:01:54 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 14:01:54 - RAGSystem - INFO - classify_intent:72 - Intent classified as: factual_query
+2025-11-14 14:01:54 - RAGSystem - INFO - rag_answer:41 - Intent classified as: factual_query
+2025-11-14 14:01:54 - RAGSystem - INFO - _init_chromadb:31 - Initializing ChromaDB and embedding model...
+2025-11-14 14:04:40 - RAGSystem - WARNING - _init_chromadb:39 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 14:04:40 - RAGSystem - WARNING - _init_chromadb:42 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 14:04:40 - RAGSystem - WARNING - search_top_matches_parallel:134 - Vector database is not available. Returning empty results. Online search will still work.
+2025-11-14 14:04:40 - RAGSystem - INFO - __init__:187 - Google Search client initialized
+2025-11-14 14:04:42 - RAGSystem - INFO - search:220 - Google search returned 5 results
+2025-11-14 14:04:42 - RAGSystem - INFO - rag_answer:116 - Web search returned 5 results
+2025-11-14 14:04:48 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 14:04:48 - RAGSystem - INFO - rag_answer:245 - Answer generated successfully
+2025-11-14 14:14:24 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-14 14:17:16 - RAGSystem - WARNING - _init_chromadb:42 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 14:17:16 - RAGSystem - WARNING - _init_chromadb:45 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 14:17:16 - RAGSystem - WARNING - search_top_matches_parallel:197 - Vector database is not available. Using JSON file fallback.
+2025-11-14 14:17:16 - RAGSystem - INFO - _search_json_fallback:168 - JSON fallback search found 0 results for hk_static
+2025-11-14 14:17:16 - RAGSystem - WARNING - search_top_matches_parallel:216 - JSON fallback found no results. Online search will still work.
+2025-11-14 14:17:16 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-14 14:20:02 - RAGSystem - WARNING - _init_chromadb:42 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 14:20:02 - RAGSystem - WARNING - _init_chromadb:45 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 14:20:02 - RAGSystem - WARNING - search_top_matches_parallel:197 - Vector database is not available. Using JSON file fallback.
+2025-11-14 14:20:02 - RAGSystem - INFO - _search_json_fallback:168 - JSON fallback search found 10 results for fictional_kb
+2025-11-14 14:20:02 - RAGSystem - INFO - search_top_matches_parallel:213 - JSON fallback retrieved 3 results for query: Sereleia...
+2025-11-14 16:14:58 - RAGSystem - INFO - rag_answer:31 - Processing question: what the weather today in HongKong?...
+2025-11-14 16:14:58 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 16:14:59 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 16:14:59 - RAGSystem - INFO - classify_intent:72 - Intent classified as: realtime_info
+2025-11-14 16:14:59 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 16:14:59 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-14 16:17:52 - RAGSystem - WARNING - _init_chromadb:42 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 16:17:52 - RAGSystem - WARNING - _init_chromadb:45 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 16:17:52 - RAGSystem - WARNING - search_top_matches_parallel:197 - Vector database is not available. Using JSON file fallback.
+2025-11-14 16:17:52 - RAGSystem - INFO - _search_json_fallback:168 - JSON fallback search found 0 results for hk_static
+2025-11-14 16:17:52 - RAGSystem - WARNING - search_top_matches_parallel:216 - JSON fallback found no results. Online search will still work.
+2025-11-14 16:17:52 - RAGSystem - INFO - __init__:187 - Google Search client initialized
+2025-11-14 16:17:58 - RAGSystem - INFO - search:220 - Google search returned 5 results
+2025-11-14 16:17:58 - RAGSystem - INFO - rag_answer:116 - Web search returned 5 results
+2025-11-14 16:18:02 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 16:18:02 - RAGSystem - INFO - rag_answer:245 - Answer generated successfully
+2025-11-14 17:21:40 - RAGSystem - INFO - rag_answer:31 - Processing question: 香港天气如何...
+2025-11-14 17:21:40 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 17:21:41 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 17:21:41 - RAGSystem - INFO - classify_intent:72 - Intent classified as: realtime_info
+2025-11-14 17:21:41 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 17:21:41 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-14 17:24:33 - RAGSystem - WARNING - _init_chromadb:42 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 17:24:33 - RAGSystem - WARNING - _init_chromadb:45 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 17:24:33 - RAGSystem - WARNING - search_top_matches_parallel:197 - Vector database is not available. Using JSON file fallback.
+2025-11-14 17:24:33 - RAGSystem - INFO - _search_json_fallback:168 - JSON fallback search found 0 results for hk_static
+2025-11-14 17:24:33 - RAGSystem - WARNING - search_top_matches_parallel:216 - JSON fallback found no results. Online search will still work.
+2025-11-14 17:24:33 - RAGSystem - INFO - __init__:187 - Google Search client initialized
+2025-11-14 17:24:35 - RAGSystem - INFO - search:220 - Google search returned 5 results
+2025-11-14 17:24:35 - RAGSystem - INFO - rag_answer:116 - Web search returned 5 results
+2025-11-14 17:24:40 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 17:24:40 - RAGSystem - INFO - rag_answer:245 - Answer generated successfully
+2025-11-14 17:25:36 - RAGSystem - INFO - rag_answer:31 - Processing question: what's the weather today?
+...
+2025-11-14 17:25:36 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 17:25:37 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 17:25:37 - RAGSystem - INFO - classify_intent:72 - Intent classified as: realtime_info
+2025-11-14 17:25:37 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 17:25:37 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-14 17:28:23 - RAGSystem - WARNING - _init_chromadb:42 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 17:28:23 - RAGSystem - WARNING - _init_chromadb:45 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 17:28:23 - RAGSystem - WARNING - search_top_matches_parallel:197 - Vector database is not available. Using JSON file fallback.
+2025-11-14 17:28:23 - RAGSystem - INFO - _search_json_fallback:168 - JSON fallback search found 0 results for hk_static
+2025-11-14 17:28:23 - RAGSystem - WARNING - search_top_matches_parallel:216 - JSON fallback found no results. Online search will still work.
+2025-11-14 17:28:23 - RAGSystem - INFO - __init__:187 - Google Search client initialized
+2025-11-14 17:28:25 - RAGSystem - INFO - search:220 - Google search returned 5 results
+2025-11-14 17:28:25 - RAGSystem - INFO - rag_answer:116 - Web search returned 5 results
+2025-11-14 17:28:29 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 17:28:29 - RAGSystem - INFO - rag_answer:245 - Answer generated successfully
+2025-11-14 17:28:44 - RAGSystem - INFO - rag_answer:31 - Processing question: what's the weather today in HK?
+...
+2025-11-14 17:28:44 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-14 17:28:45 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 17:28:45 - RAGSystem - INFO - classify_intent:72 - Intent classified as: realtime_info
+2025-11-14 17:28:45 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-14 17:28:45 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-14 17:31:31 - RAGSystem - WARNING - _init_chromadb:42 - Failed to load ChromaDB collections: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like BAAI/bge-large-zh is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-11-14 17:31:31 - RAGSystem - WARNING - _init_chromadb:45 - Network connection issue detected. Vector search will be disabled. Online search will still work.
+2025-11-14 17:31:31 - RAGSystem - WARNING - search_top_matches_parallel:197 - Vector database is not available. Using JSON file fallback.
+2025-11-14 17:31:31 - RAGSystem - INFO - _search_json_fallback:168 - JSON fallback search found 1 results for hk_static
+2025-11-14 17:31:31 - RAGSystem - INFO - search_top_matches_parallel:213 - JSON fallback retrieved 1 results for query: what's the weather today in HK?
+...
+2025-11-14 17:31:31 - RAGSystem - INFO - __init__:187 - Google Search client initialized
+2025-11-14 17:31:33 - RAGSystem - INFO - search:220 - Google search returned 5 results
+2025-11-14 17:31:33 - RAGSystem - INFO - rag_answer:116 - Web search returned 5 results
+2025-11-14 17:31:36 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-14 17:31:36 - RAGSystem - INFO - rag_answer:245 - Answer generated successfully
+2025-11-15 15:59:07 - RAGSystem - INFO - <module>:345 - RAG system started
+2025-11-15 15:59:14 - RAGSystem - INFO - rag_answer:31 - Processing question: 今天天气如何...
+2025-11-15 15:59:14 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-15 15:59:15 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-15 15:59:15 - RAGSystem - INFO - classify_intent:72 - Intent classified as: realtime_info
+2025-11-15 15:59:15 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-15 15:59:15 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 15:59:23 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 16:30:32 - RAGSystem - INFO - rag_answer:31 - Processing question: 今天香港的天气怎么样...
+2025-11-15 16:30:33 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-15 16:30:33 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-15 16:30:33 - RAGSystem - INFO - classify_intent:72 - Intent classified as: realtime_info
+2025-11-15 16:30:33 - RAGSystem - INFO - rag_answer:41 - Intent classified as: realtime_info
+2025-11-15 16:30:33 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 16:30:41 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 16:56:11 - RAGSystem - INFO - <module>:163 - RAG system started
+2025-11-15 16:56:35 - RAGSystem - INFO - <module>:175 - User terminated RAG system
+2025-11-15 16:59:19 - RAGSystem - INFO - <module>:163 - RAG system started
+2025-11-15 16:59:35 - RAGSystem - INFO - rag_answer:17 - Processing question: what's the weather today in HK...
+2025-11-15 16:59:36 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-15 16:59:36 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-15 16:59:36 - RAGSystem - INFO - classify_intent:47 - Intent classified as: realtime_info
+2025-11-15 16:59:36 - RAGSystem - INFO - rag_answer:27 - Intent classified as: realtime_info
+2025-11-15 16:59:36 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 16:59:50 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 17:27:53 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 17:28:06 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 17:28:31 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 17:28:42 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 17:29:33 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 17:29:43 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 17:47:38 - RAGSystem - INFO - <module>:163 - RAG system started
+2025-11-15 17:49:36 - RAGSystem - INFO - <module>:163 - RAG system started
+2025-11-15 17:49:44 - RAGSystem - INFO - rag_answer:17 - Processing question: i am sad...
+2025-11-15 17:49:44 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-15 17:49:45 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-15 17:49:45 - RAGSystem - INFO - classify_intent:47 - Intent classified as: general_chat
+2025-11-15 17:49:45 - RAGSystem - INFO - rag_answer:27 - Intent classified as: general_chat
+2025-11-15 17:49:45 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 17:49:55 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 17:53:39 - RAGSystem - INFO - <module>:175 - User terminated RAG system
+2025-11-15 17:55:01 - RAGSystem - INFO - <module>:163 - RAG system started
+2025-11-15 17:55:06 - RAGSystem - INFO - rag_answer:17 - Processing question: what...
+2025-11-15 17:55:06 - RAGSystem - INFO - __init__:32 - HKGAI client initialized
+2025-11-15 17:55:07 - RAGSystem - INFO - chat:73 - HKGAI API call successful
+2025-11-15 17:55:07 - RAGSystem - INFO - classify_intent:47 - Intent classified as: general_chat
+2025-11-15 17:55:07 - RAGSystem - INFO - rag_answer:27 - Intent classified as: general_chat
+2025-11-15 17:55:07 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 17:55:16 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 18:00:02 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 18:00:15 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 18:00:37 - RAGSystem - INFO - _init_chromadb:34 - Initializing ChromaDB and embedding model...
+2025-11-15 18:00:48 - RAGSystem - INFO - _init_chromadb:39 - ChromaDB collections loaded successfully
+2025-11-15 18:12:28 - RAGSystem - WARNING - search_top_matches_parallel:209 - Vector database is not available. Using JSON file fallback.
+2025-11-15 18:12:28 - RAGSystem - INFO - _search_json_fallback:180 - JSON fallback search found 0 results for hk_static
+2025-11-15 18:12:28 - RAGSystem - INFO - _search_json_fallback:180 - JSON fallback search found 0 results for fictional_kb
+2025-11-15 18:12:28 - RAGSystem - WARNING - search_top_matches_parallel:228 - JSON fallback found no results. Online search will still work.

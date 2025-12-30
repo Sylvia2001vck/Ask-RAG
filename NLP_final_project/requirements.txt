@@ -1,0 +1,24 @@
+# Core dependencies
+requests>=2.31.0
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# Language detection
+langdetect>=1.0.9
+
+# BM25 ranking
+rank-bm25>=0.2.2
+
+# PDF processing
+PyPDF2>=3.0.0
+
+# OpenAI (for vision)
+openai>=1.0.0
+
+# Web UI
+streamlit>=1.28.0
+
+# Testing (optional)
+# pytest>=7.0.0
+# pytest-cov>=4.0.0
+
